@@ -121,7 +121,7 @@ textarea{min-height:170px;resize:vertical}
 
 <footer class="foot"><a href="privacidad.html">Aviso legal, privacidad y cookies</a><span id="prefwrap" hidden> · <a href="#" id="prefs">Preferencias de cookies</a></span></footer>
 <div class="cc" id="cc" role="dialog" aria-label="Aviso de cookies" hidden>
-<p>Esta web puede mostrar publicidad de terceros, que utiliza cookies. Solo se cargará si la aceptas. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+<p>Esta web muestra publicidad de terceros (Monetag), que puede usar cookies e identificadores. Solo se cargará si la aceptas. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
 <div><button class="btn" id="cc-no">Rechazar</button><button class="btn" id="cc-yes">Aceptar</button></div>
 </div>
 
@@ -219,8 +219,17 @@ function download() {
 $("src").addEventListener("input", () => { $("count").textContent = $("src").value.length + " / 6000"; });
 
 // ---- Consentimiento de cookies (publicidad) ----
-const ADS_ENABLED = false; // pasará a true cuando se integre la publicidad
-function loadAds() { /* aquí se cargará el código de Monetag, solo tras aceptar */ }
+const ADS_ENABLED = true;
+function loadAds() {
+  if (window.__adsLoaded) return;
+  window.__adsLoaded = true;
+  const t = document.createElement("script");
+  t.src = "https://quge5.com/88/tag.min.js";
+  t.async = true;
+  t.setAttribute("data-zone", "326157");
+  t.setAttribute("data-cfasync", "false");
+  document.head.appendChild(t);
+}
 function consentGet() { try { return localStorage.getItem("cv_consent"); } catch (e) { return null; } }
 function consentSet(v) { try { localStorage.setItem("cv_consent", v); } catch (e) {} }
 function consentInit() {
